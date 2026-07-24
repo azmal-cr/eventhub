@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventify | Next-Gen Event Management & Ticketing Platform</title>
+  <meta name="description" content="Eventify is an all-in-one event management platform for discovering events, booking digital QR passes, tracking analytics, and organizing tech summits, concerts, and workshops.">
+  
+  <!-- Fonts & Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icon Font -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.css">
+
+  <!-- QRCode.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <i class="lucide-sparkles"></i>
+        </div>
+        <span>Eventify</span>
+      </div>
+
+      <ul class="nav-links">
+        <li class="nav-item">
+          <button class="active" data-tab="events-tab">
+            <i class="lucide-compass"></i> Explore Events
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="calendar-tab">
+            <i class="lucide-calendar"></i> Calendar
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="wallet-tab">
+            <i class="lucide-ticket"></i> My Tickets
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="dashboard-tab">
+            <i class="lucide-layout-dashboard"></i> Organizer Hub
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-icon-only" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="lucide-sun"></i>
+        </button>
+        <button class="btn btn-primary" onclick="if(window.app) window.app.openCreateEventModal()">
+          <i class="lucide-plus"></i> Host Event
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- TAB 1: EXPLORE EVENTS -->
+      <section id="events-tab" class="tab-view active">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-tag">
+              <i class="lucide-zap"></i> Live Event Ecosystem 2026
+            </div>
+            <h1 class="hero-title">Discover, Host & Experience <span>Extraordinary Events</span></h1>
+            <p class="hero-desc">
+              Your gateway to tech summits, electronic music festivals, startup hackathons, and design workshops with instant scannable QR ticket passes.
+            </p>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-num">500+</span>
+                <span class="stat-label">Events Hosted</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">45k+</span>
+                <span class="stat-label">Tickets Issued</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">99.8%</span>
+                <span class="stat-label">Satisfaction Rate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="toolbar-container">
+          <div class="search-filter-row">
+            <div class="search-box">
+              <i class="lucide-search"></i>
+              <input type="text" class="search-input" id="search-input" placeholder="Search events by title, keyword, or venue...">
+            </div>
+
+            <div class="filter-group">
+              <select class="select-custom" id="price-filter">
+                <option value="all">All Prices</option>
+                <option value="free">Free Events Only</option>
+                <option value="paid">Paid Events Only</option>
+              </select>
+
+              <span class="badge badge-secondary" id="event-count-badge">Loading...</span>
+            </div>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="category-pills">
+            <button class="pill-btn active" data-category="All">All Categories</button>
+            <button class="pill-btn" data-category="Tech & AI">Tech & AI</button>
+            <button class="pill-btn" data-category="Music & Concerts">Music & Concerts</button>
+            <button class="pill-btn" data-category="Arts & Culture">Arts & Culture</button>
+            <button class="pill-btn" data-category="Business & Tech">Business & Tech</button>
+            <button class="pill-btn" data-category="Food & Drink">Food & Drink</button>
+          </div>
+        </div>
+
+        <!-- Events Grid -->
+        <div class="events-grid" id="events-grid-container">
+          <!-- Dynamic Cards Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 2: INTERACTIVE CALENDAR -->
+      <section id="calendar-tab" class="tab-view">
+        <div class="glass-panel calendar-wrapper" id="calendar-container">
+          <!-- Rendered by calendar.js -->
+        </div>
+      </section>
+
+      <!-- TAB 3: ATTENDEE WALLET -->
+      <section id="wallet-tab" class="tab-view">
+        <div id="wallet-container">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- TAB 4: ORGANIZER DASHBOARD -->
+      <section id="dashboard-tab" class="tab-view">
+        <div id="dashboard-container">
+          <!-- Rendered by dashboard.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="border-top: 1px solid var(--border-color); padding: 2rem; text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: auto;">
+      <p>&copy; 2026 Eventify Inc. All rights reserved. Built with HTML5, CSS3 Glassmorphism, and Vanilla JavaScript.</p>
+    </footer>
+  </div>
+
+  <!-- MODAL 1: EVENT DETAILS & BOOKING -->
+  <div class="modal-overlay" id="event-modal">
+    <div class="modal-card" style="max-width: 800px;">
+      <button class="modal-close"><i class="lucide-x"></i></button>
+      <div id="event-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CHECKOUT & PAYMENT -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-card" style="max-width: 520px;">
+      <button class="modal-close"><i class="lucide-x"></i></button>
+      <div id="checkout-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DIGITAL PASS & QR CODE -->
+  <div class="modal-overlay" id="pass-modal">
+    <div class="modal-card" style="max-width: 580px;">
+      <button class="modal-close"><i class="lucide-x"></i></button>
+      <div id="pass-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: HOST / CREATE EVENT WIZARD -->
+  <div class="modal-overlay" id="create-event-modal">
+    <div class="modal-card" style="max-width: 650px;">
+      <button class="modal-close"><i class="lucide-x"></i></button>
+      <div id="create-event-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/tickets.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
