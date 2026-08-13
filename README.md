@@ -2,37 +2,54 @@
 
 EventHub is a cross-platform mobile app (Expo + React Native + TypeScript) scaffold for event discovery and booking (BookMyShow-style).
 
-This scaffold includes:
+This scaffold now includes:
 - Expo + TypeScript setup
-- Basic navigation and screens (Home, Event Details, Auth, Profile)
-- Firebase placeholders (Auth / Firestore / Storage)
-- Redux Toolkit + basic store placeholder
+- Firebase integration stubs and Firestore helpers
+- Event listing and details loaded from Firestore
+- Booking flow with simple seat selection and Firestore-backed bookings
+- Ticket generation screen with QR code
 
 Quick start
 
-1. Clone and install
+1. Clone and checkout the scaffold branch:
 
    git clone https://github.com/azmal-cr/eventhub.git
    cd eventhub
+   git checkout scaffold/eventhub
+
+2. Install dependencies:
+
    yarn install
 
-2. Configure Firebase
+3. Configure Firebase
 
    - Create a Firebase project and copy the config.
-   - Create a file named .env (do NOT commit secrets) or set Expo `extra` values.
-   - See .env.example for required keys.
+   - For Expo managed apps, add your Firebase config to app.json under expo.extra (recommended for local dev), for example:
 
-3. Run
+   "expo": {
+     ...
+     "extra": {
+       "FIREBASE_API_KEY": "your_api_key",
+       "FIREBASE_AUTH_DOMAIN": "your_project.firebaseapp.com",
+       "FIREBASE_PROJECT_ID": "your_project_id",
+       "FIREBASE_STORAGE_BUCKET": "your_project.appspot.com",
+       "FIREBASE_MESSAGING_SENDER_ID": "your_sender_id",
+       "FIREBASE_APP_ID": "your_app_id"
+     }
+   }
+
+   - Alternatively, use env vars and a plugin to inject them into Constants.manifest.extra.
+
+4. Start Expo:
 
    yarn start
-   (Then open on your device with Expo Go or in a simulator)
+
+5. Seed sample events (in-app):
+
+   On the Home screen tap "Seed sample events" to add example events to Firestore.
 
 Notes
 
-- This is an initial scaffold. Fill Firebase & Stripe credentials before testing auth or payments.
-- Branch scaffold/eventhub contains the scaffolded files.
-
-Development
-
-- Add more features: bookings, payments, seat-selection UI, push notifications, admin screens.
+- Do NOT commit your secrets into the repo. Use app.json extra with CI secrets or use a proper secrets manager when building.
+- Stripe payment flow and advanced seat maps are still to be implemented.
 
