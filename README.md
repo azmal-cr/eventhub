@@ -1,44 +1,38 @@
-# Eventify - Event Management Web Application
+# EventHub
 
-Eventify is an ultra-modern, standalone, glassmorphism-styled Event Management Web Application built with modern HTML5, CSS3, and ES6 JavaScript.
+EventHub is a cross-platform mobile app (Expo + React Native + TypeScript) scaffold for event discovery and booking (BookMyShow-style).
 
-## 🚀 Key Features
+This scaffold includes:
+- Expo + TypeScript setup
+- Basic navigation and screens (Home, Event Details, Auth, Profile)
+- Firebase placeholders (Auth / Firestore / Storage)
+- Redux Toolkit + basic store placeholder
 
-1. **Event Discovery & Filtering**:
-   - Live search bar with instant filtering by title, keywords, location, or tags.
-   - Category filter pills (Tech & AI, Music & Concerts, Arts & Culture, Business & Tech, Food & Drink).
-   - Price selector (Free vs. Paid).
+Quick start
 
-2. **Interactive Event Details & Booking System**:
-   - Event breakdown, schedule/agenda items, and speaker information.
-   - General vs. VIP tier selection with real-time price calculations.
-   - Promo code validation engine (Try `WELCOME10`, `EARLYBIRD20`, or `VIP2026`).
+1. Clone and install
 
-3. **Digital Ticket Pass & QR Code Generator**:
-   - Scannable digital ticket pass generation with QR code encoding.
-   - Single-click `.ics` calendar download to sync events directly into Google Calendar, Apple Calendar, or Outlook.
-   - Printable pass layout.
+   git clone https://github.com/azmal-cr/eventhub.git
+   cd eventhub
+   yarn install
 
-4. **Interactive Monthly Calendar**:
-   - Dynamic calendar matrix visualizing all scheduled events.
-   - Prev/Next month navigation and event chip quick-launch.
+2. Configure Firebase
 
-5. **Organizer Hub & Analytics Dashboard**:
-   - KPI metrics: Total Revenue, Tickets Sold, Active Events, Avg Attendees.
-   - Dynamic SVG Category Revenue Chart and Capacity Utilization Progress trackers.
-   - Event Creation & Editing Wizard.
-   - Attendee Manager with CSV export.
-   - Full Database JSON Backup & Import tools.
+   - Create a Firebase project and copy the config.
+   - Create a file named .env (do NOT commit secrets) or set Expo `extra` values.
+   - See .env.example for required keys.
 
-6. **My Tickets / Attendee Wallet**:
-   - Access all past and upcoming booked tickets, view QR passes, or cancel bookings.
+3. Run
 
-7. **Theme Support & Persistence**:
-   - Dark Glassmorphism mode (default) and Light Mode switcher.
-   - Full data persistence powered by `localStorage`.
+   yarn start
+   (Then open on your device with Expo Go or in a simulator)
 
----
+Notes
 
-## 🛠️ How to Run
+- This is an initial scaffold. Fill Firebase & Stripe credentials before testing auth or payments.
+- Branch scaffold/eventhub contains the scaffolded files.
 
-Simply open `index.html` in any web browser (Chrome, Edge, Firefox, Safari) by double-clicking it or serving it locally with `python -m http.server 8000` or VS Code Live Server. No build steps or `npm install` needed!
+Development
+
+- Add more features: bookings, payments, seat-selection UI, push notifications, admin screens.
+
